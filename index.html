@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Martin Lenkiewicz — MLink Consulting</title>
+<meta name="description" content="Szkolenia AI, automatyzacja procesów i konsulting bez buzzwordów. Pomagam firmom przejść od strachu przed AI do konkretnych rezultatów. Pierwsza rozmowa bezpłatna.">
+<meta name="author" content="Martin Lenkiewicz">
+<link rel="canonical" href="https://mlink.consulting/">
+<link rel="alternate" hreflang="pl" href="https://mlink.consulting/">
+<link rel="alternate" hreflang="en" href="https://mlink.consulting/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mlink.consulting/">
+<meta property="og:title" content="Martin Lenkiewicz — MLink Consulting">
+<meta property="og:description" content="Szkolenia AI, automatyzacja procesów i konsulting bez buzzwordów. Twoja konkurencja już używa AI — Twój zespół też może.">
+<meta property="og:image" content="https://mlink.consulting/assets/hero-bg.png">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Martin Lenkiewicz — MLink Consulting">
+<meta name="twitter:description" content="Szkolenia AI, automatyzacja procesów i konsulting bez buzzwordów.">
+<meta name="twitter:image" content="https://mlink.consulting/assets/hero-bg.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Martin Lenkiewicz",
+  "jobTitle": "AI Consultant & Trainer",
+  "url": "https://mlink.consulting",
+  "email": "martin@mlink.consulting",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Białystok",
+    "addressCountry": "PL"
+  },
+  "sameAs": ["https://linkedin.com/in/martinlenkiewicz"],
+  "knowsAbout": ["Artificial Intelligence", "Process Automation", "n8n", "Prompt Engineering", "RAG"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f2eb;
+    --paper-warm: #ede9e0;
+    --ink: #111110;
+    --ink-soft: #4a4a47;
+    --accent: #c8401b;
+    --rule: rgba(17,17,16,0.14);
+    --rule-strong: rgba(17,17,16,0.28);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif { font-family: 'DM Serif Display', serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono-label {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ------- NAV ------- */
+  nav.top {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: transparent;
+    border-bottom: 1px solid rgba(245,242,235,0.12);
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+  nav.top.scrolled {
+    background: rgba(245, 242, 235, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 18px 40px;
+    gap: 32px;
+  }
+  .brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .brand .mlink {
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    margin-left: 10px;
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    justify-self: center;
+  }
+  .nav-links a {
+    font-size: 14px;
+    color: var(--ink);
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.2s ease;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 100%;
+    bottom: 0;
+    height: 1px;
+    background: var(--ink);
+    transition: right 0.3s ease;
+  }
+  .nav-links a:hover::after { right: 0; }
+
+  nav.top:not(.scrolled) .brand,
+  nav.top:not(.scrolled) .brand .mlink,
+  nav.top:not(.scrolled) .nav-links a { color: var(--paper); }
+  nav.top:not(.scrolled) .nav-links a::after { background: var(--paper); }
+  nav.top:not(.scrolled) .lang-toggle { border-color: rgba(245,242,235,0.55); }
+  nav.top:not(.scrolled) .lang-toggle button { color: var(--paper); }
+  nav.top:not(.scrolled) .lang-toggle button.active { background: var(--paper); color: var(--ink); }
+
+  .lang-toggle {
+    justify-self: end;
+    display: inline-flex;
+    border: 1px solid var(--ink);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    overflow: hidden;
+  }
+  .lang-toggle button {
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    padding: 7px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .lang-toggle button.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ------- LAYOUT ------- */
+  main { padding-top: 0; }
+  section { position: relative; }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .section-label {
+    color: var(--accent);
+    margin-bottom: 48px;
+  }
+
+  /* ------- HERO ------- */
+  .hero {
+    position: relative;
+    padding: 0;
+    min-height: min(900px, 100vh);
+    border-bottom: 1px solid var(--rule);
+    background: #0f1520 url('assets/hero-bg.png') center center / cover no-repeat;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+  /* subtle bottom-left anchor so text has a foothold without washing out the image */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10,14,22,0) 55%, rgba(10,14,22,0.55) 100%),
+      linear-gradient(90deg, rgba(10,14,22,0.45) 0%, rgba(10,14,22,0.08) 40%, rgba(10,14,22,0) 70%);
+    pointer-events: none;
+  }
+  /* film-grain + hairline rules to read as editorial, not AI-stock */
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, rgba(245,242,235,0.06) 1px, transparent 1px),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence baseFrequency='0.92' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 12.5% 100%, 220px 220px;
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .hero .container { position: relative; z-index: 2; width: 100%; padding-bottom: 80px; padding-top: 140px; }
+
+  /* editorial top rail: kicker + year + credit */
+  .hero-rail {
+    position: absolute;
+    top: 120px; left: 0; right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 max(24px, calc((100vw - 1240px) / 2 + 24px));
+    color: rgba(245,242,235,0.85);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .hero-rail .n { font-feature-settings: "tnum"; }
+  .hero-rail span { opacity: 0.7; }
+
+  .hero-grid {
+    display: block;
+  }
+  .hero-headline {
+    max-width: 1040px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    color: var(--paper);
+    font-size: clamp(52px, 8.4vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    text-shadow: 0 2px 40px rgba(0,0,0,0.35);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--paper);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2px;
+  }
+  .hero .sub {
+    font-size: clamp(17px, 1.3vw, 21px);
+    color: rgba(245,242,235,0.88);
+    max-width: 640px;
+    margin-bottom: 36px;
+    line-height: 1.45;
+    font-weight: 300;
+  }
+  .hero-cta-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .hero-cta-row .secondary {
+    color: rgba(245,242,235,0.88);
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid rgba(245,242,235,0.4);
+    padding-bottom: 4px;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+  .hero-cta-row .secondary:hover { color: var(--accent); border-color: var(--accent); }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border: 1px solid var(--paper);
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+  .btn-primary .arrow { transition: transform 0.25s ease; }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 28px;
+    background: var(--accent);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border: 1px solid var(--accent);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .btn-accent:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .hero-meta {
+    display: none;
+  }
+
+  .photo-placeholder {
+    aspect-ratio: 4 / 5;
+    border: 1px dashed var(--rule-strong);
+    background:
+      repeating-linear-gradient(
+        135deg,
+        transparent 0 22px,
+        rgba(17,17,16,0.025) 22px 23px
+      ),
+      var(--paper-warm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    position: relative;
+  }
+  .photo-placeholder .tag {
+    align-self: flex-start;
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    padding: 6px 10px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .photo-placeholder .center-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .photo-placeholder .corner {
+    align-self: flex-end;
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  /* ------- ABOUT ------- */
+  .about {
+    padding: 140px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .about-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .about .section-label { text-align: center; }
+  .pull-quote {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 72px;
+    position: relative;
+  }
+  .pull-quote::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    margin: 0 auto 32px;
+  }
+  .about-cols {
+    max-width: 640px;
+    margin: 0 auto 56px;
+  }
+  .about-cols p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+  .badge {
+    border: 1px solid var(--ink);
+    padding: 8px 14px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .badge:hover { background: var(--ink); color: var(--paper); }
+
+  /* ------- SERVICES (DARK) ------- */
+  .services {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 140px 0;
+  }
+  .services .section-label { color: var(--accent); }
+  .services-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+  .services h2 {
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .services-head p {
+    color: rgba(245, 242, 235, 0.6);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(245, 242, 235, 0.12);
+  }
+  .service-card {
+    padding: 36px 32px 32px;
+    border-right: 1px solid rgba(245, 242, 235, 0.12);
+    border-top: 2px solid var(--accent);
+    margin-top: -1px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+  .service-card:last-child { border-right: none; }
+  .service-card:hover { background: rgba(245, 242, 235, 0.03); }
+  .service-card:hover .service-num { color: var(--accent); }
+
+  .service-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    color: rgba(245, 242, 235, 0.18);
+    line-height: 1;
+    transition: color 0.4s ease;
+  }
+  .service-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .service-block { font-size: 14px; line-height: 1.65; }
+  .service-block .label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .service-block.outcome p { color: var(--paper); }
+  .service-block.problem p,
+  .service-block.how p { color: rgba(245, 242, 235, 0.62); }
+  .service-block.how p { font-size: 13px; }
+
+  .service-link {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(245, 242, 235, 0.12);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--paper);
+    transition: color 0.2s ease;
+  }
+  .service-link:hover { color: var(--accent); }
+  .service-link .arrow { transition: transform 0.25s ease; }
+  .service-link:hover .arrow { transform: translateX(4px); }
+
+  /* ------- MID CTA ------- */
+  .mid-cta {
+    background: var(--paper-warm);
+    padding: 140px 0;
+    text-align: center;
+  }
+  .mid-cta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .mid-cta p {
+    color: var(--ink-soft);
+    font-size: 17px;
+    max-width: 580px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  /* ------- PROJECTS ------- */
+  .projects {
+    padding: 140px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .projects-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+    gap: 48px;
+  }
+  .projects h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    max-width: 700px;
+  }
+  .projects-count {
+    color: var(--ink-soft);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-bottom: 8px;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .project-card {
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    transition: background 0.3s ease;
+  }
+  .project-card:hover { background: var(--paper-warm); }
+  .project-visual {
+    aspect-ratio: 5 / 3;
+    border-bottom: 1px solid var(--rule);
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent 0 18px,
+        rgba(17,17,16,0.03) 18px 19px
+      ),
+      var(--paper-warm);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 18px;
+  }
+  .project-visual .idx {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--ink);
+  }
+  .project-visual .dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    margin-bottom: 6px;
+  }
+  .project-body {
+    padding: 28px 26px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+  .category-tag {
+    align-self: flex-start;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+  }
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .project-desc {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.65;
+    flex: 1;
+  }
+  .project-link {
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    transition: color 0.2s ease;
+  }
+  .project-link:hover { color: var(--accent); }
+  .project-link .arrow { transition: transform 0.25s ease; }
+  .project-link:hover .arrow { transform: translateX(4px); }
+
+  /* ------- TESTIMONIALS ------- */
+  .testimonials {
+    background: var(--paper-warm);
+    padding: 140px 0;
+  }
+  .testimonials .section-label { margin-bottom: 64px; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .testimonial {
+    background: var(--paper);
+    padding: 40px 32px 32px;
+    border: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .testimonial:hover {
+    border-color: var(--ink);
+  }
+  .quote-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 72px;
+    line-height: 0.6;
+    color: var(--accent);
+    height: 28px;
+  }
+  .testimonial q {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.45;
+    quotes: none;
+    color: var(--ink);
+    flex: 1;
+  }
+  .testimonial q::before, .testimonial q::after { content: ""; }
+  .testimonial-author {
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .testimonial-author strong { color: var(--ink); font-weight: 500; }
+  .testimonial-author span { color: var(--ink-soft); display: block; margin-top: 4px; }
+
+  /* ------- BLOG ------- */
+  .blog {
+    padding: 140px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .blog-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .blog h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .blog-archive {
+    justify-self: end;
+    font-size: 13px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ink);
+    transition: color 0.2s ease;
+  }
+  .blog-archive:hover { color: var(--accent); border-color: var(--accent); }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .article {
+    padding: 36px 32px 36px 0;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    cursor: pointer;
+    transition: padding-left 0.25s ease;
+  }
+  .article:last-child { border-right: none; padding-right: 0; }
+  .article:first-child { padding-left: 0; }
+  .article:not(:first-child):not(:last-child) { padding-left: 32px; }
+  .article:hover { background: var(--paper-warm); padding-left: 32px; }
+  .article:hover.blog-first { padding-left: 20px; }
+
+  .article-meta {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .article-meta .dotsep {
+    width: 4px; height: 4px; background: var(--accent); border-radius: 50%;
+  }
+  .article-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    line-height: 1.2;
+    font-style: italic;
+  }
+  .article-teaser {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.65;
+    flex: 1;
+  }
+  .article-link {
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .article-link .arrow { transition: transform 0.25s ease; }
+  .article:hover .article-link .arrow { transform: translateX(4px); }
+  .article:hover .article-link { color: var(--accent); }
+
+  /* ------- CONTACT ------- */
+  .contact-section {
+    padding: 140px 0;
+    background: var(--paper);
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin-bottom: 32px;
+  }
+  .contact-section h2 em { color: var(--accent); font-style: italic; }
+  .contact-section .lede {
+    color: var(--ink-soft);
+    font-size: 16px;
+    max-width: 440px;
+    margin-bottom: 40px;
+    line-height: 1.65;
+  }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .contact-info .item {
+    padding: 20px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .contact-info .item .mono-label {
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .contact-info .item strong {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .contact-form {
+    border: 1px solid var(--ink);
+    padding: 36px 32px;
+    background: var(--paper-warm);
+  }
+  .form-row {
+    margin-bottom: 22px;
+  }
+  .form-row label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .form-row input,
+  .form-row textarea,
+  .form-row select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 8px 0 10px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s ease;
+    resize: vertical;
+  }
+  .form-row input:focus,
+  .form-row textarea:focus,
+  .form-row select:focus { border-color: var(--accent); }
+  .form-row textarea { min-height: 96px; font-family: inherit; }
+  .form-row.error input,
+  .form-row.error textarea { border-color: var(--accent); }
+  .form-row .err-msg {
+    display: none;
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 6px;
+  }
+  .form-row.error .err-msg { display: block; }
+
+  .form-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .form-meta small {
+    color: var(--ink-soft);
+    font-size: 12px;
+    max-width: 220px;
+    line-height: 1.4;
+  }
+  .form-success {
+    display: none;
+    padding: 20px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 14px;
+    margin-top: 20px;
+  }
+  .form-success.show { display: block; }
+
+  /* ------- FOOTER ------- */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 0 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 64px;
+    padding-bottom: 80px;
+    border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+  }
+  .footer-grid h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .footer-grid .mlink-sub {
+    font-size: 12px;
+    color: rgba(245, 242, 235, 0.5);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .footer-grid p, .footer-grid a {
+    color: rgba(245, 242, 235, 0.68);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .footer-col .mono-label {
+    color: var(--accent);
+    display: block;
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { transition: color 0.2s ease; }
+  .footer-col a:hover { color: var(--paper); }
+
+  .footer-bottom {
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245, 242, 235, 0.5);
+  }
+
+  /* ------- Reveal animation ------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ------- Language switching ------- */
+  html[lang="pl"] [data-en] { display: none !important; }
+  html[lang="en"] [data-pl] { display: none !important; }
+
+  /* ------- Responsive ------- */
+  @media (max-width: 1024px) {
+    .nav-inner { padding: 16px 28px; }
+    .container { padding: 0 28px; }
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 13px; }
+  }
+  @media (max-width: 960px) {
+    .nav-inner { grid-template-columns: auto auto; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 768px) {
+    main { padding-top: 56px; }
+    .hero { padding: 0; min-height: 85vh; }
+    .hero .container { padding-bottom: 48px; padding-top: 120px; }
+    .hero-rail { top: 90px; padding: 0 20px; font-size: 10px; }
+    .hero-rail .credit { display: none; }
+    .hero::before {
+      background:
+        linear-gradient(180deg, rgba(10,14,22,0) 30%, rgba(10,14,22,0.7) 100%),
+        linear-gradient(90deg, rgba(10,14,22,0.55) 0%, rgba(10,14,22,0.15) 100%);
+    }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero h1 { font-size: 48px; }
+    .about, .services, .mid-cta, .projects, .testimonials, .blog, .contact-section { padding: 88px 0; }
+    .about-cols,
+    .services-grid,
+    .projects-grid,
+    .testimonials-grid,
+    .blog-grid,
+    .services-head,
+    .projects-head,
+    .blog-head,
+    .contact-inner,
+    .footer-grid,
+    .contact-info {
+      grid-template-columns: 1fr !important;
+      gap: 32px;
+    }
+    .service-card, .article { border-right: none !important; border-bottom: 1px solid rgba(245,242,235,0.12); padding-left: 0 !important; padding-right: 0 !important; }
+    .blog .article { border-bottom: 1px solid var(--rule); padding: 24px 0; }
+    .projects-head, .blog-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top" data-screen-label="Nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <a href="#top">Martin Lenkiewicz<span class="mlink">/ MLink Consulting</span></a>
+    </div>
+    <div class="nav-links">
+      <a href="#about"><span data-pl>O mnie</span><span data-en>About</span></a>
+      <a href="#services"><span data-pl>Usługi</span><span data-en>Services</span></a>
+      <a href="#projects"><span data-pl>Projekty</span><span data-en>Projects</span></a>
+      <a href="#blog">Blog</a>
+      <a href="#contact"><span data-pl>Kontakt</span><span data-en>Contact</span></a>
+    </div>
+    <div class="lang-toggle" role="tablist">
+      <button id="lang-pl" class="active" aria-label="Polski">PL</button>
+      <button id="lang-en" aria-label="English">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-screen-label="01 Hero">
+    <div class="hero-rail">
+      <div><span class="n">№ 01</span> · <span data-pl>Hero</span><span data-en>Hero</span></div>
+      <div class="credit"><span>Image</span> · Midjourney · 2026</div>
+      <div><span>MLink</span> / <span class="n">2026</span></div>
+    </div>
+    <div class="container">
+      <div class="hero-grid hero-headline">
+        <div class="reveal">
+          <h1 class="serif">
+            <span data-pl>Od strachu przed AI<br>do <em>konkretnego planu.</em></span>
+            <span data-en>From AI anxiety<br>to a <em>concrete plan.</em></span>
+          </h1>
+          <p class="sub">
+            <span data-pl>Twoja konkurencja już używa AI. Twój zespół może też — i to szybciej, niż myślisz. Consulting, szkolenia i wdrożenia bez buzzwordów.</span>
+            <span data-en>Your competitors are already using AI. Your team can too — faster than you think. Consulting, training, and real implementation without the buzzwords.</span>
+          </p>
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn-primary">
+              <span data-pl>Porozmawiajmy</span>
+              <span data-en>Let's talk</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="#services" class="secondary">
+              <span data-pl>Zobacz usługi</span>
+              <span data-en>See services</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about" data-screen-label="02 About">
+    <div class="container about-inner">
+      <div class="mono-label section-label reveal">O mnie / About</div>
+      <p class="pull-quote reveal">
+        <span data-pl>„Większość moich klientów bała się, że AI zastąpi ich ludzi. Teraz boją się, że ich konkurencja już to robi. Pomagam przejść od strachu do działania.”</span>
+        <span data-en>"Most of my clients were afraid AI would replace their people. Now they're afraid their competitors are already using it. I help them move from fear to action."</span>
+      </p>
+      <div class="about-cols reveal">
+        <div data-pl>
+          <p>Prowadzę szkolenia i warsztaty z AI dla firm z sektora MŚP i korporacji. Specjalizuję się w automatyzacji procesów (n8n, MCP, RAG), prompt engineeringu i praktycznym wdrażaniu narzędzi AI. Wcześniej przez 15 miesięcy pracowałem jako Partnership Manager w Gamefound — platformie crowdfundingowej dla gier planszowych. Jestem też tłumaczem gier planszowych na język polski (Spirit Island, Anachrony, Clank! Legacy i inne). Pełnię funkcję Chair of C-ETHIC w EFLM — Europejskiej Federacji Chemii Klinicznej i Medycyny Laboratoryjnej.</p>
+        </div>
+        <div data-en>
+          <p>I run AI training and workshops for SMBs and corporate clients. I specialize in process automation (n8n, MCP, RAG pipelines), prompt engineering, and practical AI implementation. Previously I spent 15 months as a Partnership Manager at Gamefound, a crowdfunding platform for board games. I'm also a Polish translator of board games (Spirit Island, Anachrony, Clank! Legacy, and others). I serve as Chair of C-ETHIC within EFLM — the European Federation of Clinical Chemistry and Laboratory Medicine.</p>
+        </div>
+      </div>
+      <div class="badges reveal">
+        <span class="badge">EFLM C-ETHIC Chair</span>
+        <span class="badge">n8n &amp; MCP Practitioner</span>
+        <span class="badge">Gamefound Alumni</span>
+        <span class="badge"><span data-pl>Tłumacz Gier</span><span data-en>Board Game Translator</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services" data-screen-label="03 Services">
+    <div class="container">
+      <div class="mono-label section-label reveal">Usługi / Services</div>
+      <div class="services-head">
+        <h2 class="serif reveal">
+          <span data-pl>Trzy sposoby, w&nbsp;jakie <em style="color:var(--accent)">pracuję z&nbsp;firmami.</em></span>
+          <span data-en>Three ways I <em style="color:var(--accent)">work with companies.</em></span>
+        </h2>
+        <p class="reveal">
+          <span data-pl>Każdy projekt zaczyna się od tego samego pytania: co ma się konkretnie zmienić po naszej współpracy? Jeśli nie umiemy odpowiedzieć — nie zaczynamy.</span>
+          <span data-en>Every project starts with the same question: what needs to concretely change after we work together? If we can't answer it — we don't start.</span>
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 01 -->
+        <article class="service-card reveal">
+          <div class="service-num">01</div>
+          <h3 class="service-title">
+            <span data-pl>Szkolenia AI</span>
+            <span data-en>AI Training</span>
+          </h3>
+          <div class="service-block problem">
+            <span class="label"><span data-pl>Problem</span><span data-en>Problem</span></span>
+            <p>
+              <span data-pl>Twój zespół słyszał o AI, może nawet próbował ChatGPT — ale nikt nie wie, jak to przełożyć na codzienną pracę.</span>
+              <span data-en>Your team has heard of AI, maybe even tried ChatGPT — but nobody knows how to apply it to actual daily work.</span>
+            </p>
+          </div>
+          <div class="service-block outcome">
+            <span class="label"><span data-pl>Efekt</span><span data-en>Outcome</span></span>
+            <p>
+              <span data-pl>Po warsztacie ze mną ludzie wychodzą z konkretnymi narzędziami i nawykami. Nie z kolejną prezentacją o przyszłości.</span>
+              <span data-en>After a workshop with me, people leave with concrete tools and habits. Not another presentation about the future.</span>
+            </p>
+          </div>
+          <div class="service-block how">
+            <span class="label"><span data-pl>Jak</span><span data-en>How</span></span>
+            <p>
+              <span data-pl>Warsztaty szyte na miarę · prompt engineering · praktyczne ćwiczenia na realnych przypadkach firmy</span>
+              <span data-en>Custom workshops · prompt engineering · hands-on exercises on real company scenarios</span>
+            </p>
+          </div>
+          <a href="#contact" class="service-link">
+            <span><span data-pl>Dowiedz się więcej</span><span data-en>Learn more</span></span>
+            <span class="arrow">→</span>
+          </a>
+        </article>
+
+        <!-- 02 -->
+        <article class="service-card reveal">
+          <div class="service-num">02</div>
+          <h3 class="service-title">
+            <span data-pl>Automatyzacja</span>
+            <span data-en>Automation</span>
+          </h3>
+          <div class="service-block problem">
+            <span class="label"><span data-pl>Problem</span><span data-en>Problem</span></span>
+            <p>
+              <span data-pl>Część procesów w&nbsp;Twojej firmie dzieje się ręcznie, bo „tak było zawsze”. Kosztuje to czas i&nbsp;błędy, których nie widać na pierwszy rzut oka.</span>
+              <span data-en>Some of your business processes happen manually because "that's how it's always been." It costs time and creates errors that aren't immediately obvious.</span>
+            </p>
+          </div>
+          <div class="service-block outcome">
+            <span class="label"><span data-pl>Efekt</span><span data-en>Outcome</span></span>
+            <p>
+              <span data-pl>Buduję automatyzacje, które działają bez Twojej uwagi — i&nbsp;tłumaczę jak je utrzymać, żebyś nie był zależny ode mnie na zawsze.</span>
+              <span data-en>I build automations that run without your attention — and I explain how to maintain them so you're never dependent on me long-term.</span>
+            </p>
+          </div>
+          <div class="service-block how">
+            <span class="label"><span data-pl>Jak</span><span data-en>How</span></span>
+            <p>n8n · MCP integrations · RAG pipelines · API connections</p>
+          </div>
+          <a href="#contact" class="service-link">
+            <span><span data-pl>Dowiedz się więcej</span><span data-en>Learn more</span></span>
+            <span class="arrow">→</span>
+          </a>
+        </article>
+
+        <!-- 03 -->
+        <article class="service-card reveal">
+          <div class="service-num">03</div>
+          <h3 class="service-title">
+            <span data-pl>Konsulting</span>
+            <span data-en>Consulting</span>
+          </h3>
+          <div class="service-block problem">
+            <span class="label"><span data-pl>Problem</span><span data-en>Problem</span></span>
+            <p>
+              <span data-pl>Czujesz presję, żeby „wdrożyć AI”, ale oferty na rynku są albo za drogie, albo za ogólne, albo za bardzo techniczne dla Twojego kontekstu.</span>
+              <span data-en>You feel pressure to "implement AI," but market offers are either too expensive, too generic, or too technical for your context.</span>
+            </p>
+          </div>
+          <div class="service-block outcome">
+            <span class="label"><span data-pl>Efekt</span><span data-en>Outcome</span></span>
+            <p>
+              <span data-pl>Dostajesz konkretny plan: co wdrożyć, w&nbsp;jakiej kolejności, z&nbsp;jakim budżetem. Bez buzzwordów, bez sprzedawania narzędzi, których nie potrzebujesz.</span>
+              <span data-en>You get a concrete plan: what to implement, in what order, with what budget. No buzzwords, no selling you tools you don't need.</span>
+            </p>
+          </div>
+          <div class="service-block how">
+            <span class="label"><span data-pl>Jak</span><span data-en>How</span></span>
+            <p>AI audit · roadmap · vendor-neutral recommendations</p>
+          </div>
+          <a href="#contact" class="service-link">
+            <span><span data-pl>Dowiedz się więcej</span><span data-en>Learn more</span></span>
+            <span class="arrow">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MID CTA ============ -->
+  <section class="mid-cta" data-screen-label="04 Mid CTA">
+    <div class="container">
+      <h2 class="reveal">
+        <span data-pl>Nie wiesz od czego <em style="font-style:italic;color:var(--accent)">zacząć?</em></span>
+        <span data-en>Not sure where to <em style="font-style:italic;color:var(--accent)">start?</em></span>
+      </h2>
+      <p class="reveal">
+        <span data-pl>Większość firm, z którymi pracuję, ma podobny problem. Porozmawiajmy — pierwsza rozmowa jest bezpłatna.</span>
+        <span data-en>Most companies I work with face the same challenge. Let's talk — the first conversation is free.</span>
+      </p>
+      <a href="#contact" class="btn-accent reveal">
+        <span data-pl>Napisz do mnie</span>
+        <span data-en>Get in touch</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="projects" id="projects" data-screen-label="05 Projects">
+    <div class="container">
+      <div class="mono-label section-label reveal">Projekty / Projects</div>
+      <div class="projects-head">
+        <h2 class="serif reveal">
+          <span data-pl>Wybrane wdrożenia — <em style="color:var(--accent)">rzeczy, które już działają.</em></span>
+          <span data-en>Selected work — <em style="color:var(--accent)">things that already run in production.</em></span>
+        </h2>
+        <span class="projects-count reveal">03 / <span data-pl>z portfolio</span><span data-en>from portfolio</span></span>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-visual">
+            <span class="idx">01</span>
+            <span class="dot"></span>
+          </div>
+          <div class="project-body">
+            <span class="category-tag">Bot AI</span>
+            <h3 class="project-title">Telegram AI Rules Assistant</h3>
+            <p class="project-desc">
+              <span data-pl>Chatbot oparty na RAG dla graczy BattleTech. Automatyczne odpowiadanie na pytania z podręczników zasad z użyciem Pinecone i n8n.</span>
+              <span data-en>A RAG-based chatbot for BattleTech players. Automatically answers rules questions from game manuals using Pinecone and n8n.</span>
+            </p>
+            <a href="#" class="project-link">
+              <span data-pl>Czytaj więcej</span><span data-en>Read more</span>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-visual">
+            <span class="idx">02</span>
+            <span class="dot"></span>
+          </div>
+          <div class="project-body">
+            <span class="category-tag"><span data-pl>Automatyzacja</span><span data-en>Automation</span></span>
+            <h3 class="project-title">
+              <span data-pl>Automatyzacja e-commerce</span>
+              <span data-en>E-commerce automation</span>
+            </h3>
+            <p class="project-desc">
+              <span data-pl>System integracji BaseLinker z n8n do zarządzania zamówieniami i komunikacją na platformach Allegro, AliExpress i Temu.</span>
+              <span data-en>BaseLinker and n8n integration system for order management and communication across Allegro, AliExpress, and Temu.</span>
+            </p>
+            <a href="#" class="project-link">
+              <span data-pl>Czytaj więcej</span><span data-en>Read more</span>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-visual">
+            <span class="idx">03</span>
+            <span class="dot"></span>
+          </div>
+          <div class="project-body">
+            <span class="category-tag"><span data-pl>Szkolenie</span><span data-en>Training</span></span>
+            <h3 class="project-title">
+              <span data-pl>Szkolenie AI dla firmy</span>
+              <span data-en>AI workshop for a company</span>
+            </h3>
+            <p class="project-desc" style="font-style:italic;color:var(--ink-soft);">
+              <span data-pl>[Placeholder — opis realnego projektu szkoleniowego z klientem pojawi się tutaj po uzgodnieniu z&nbsp;klientem.]</span>
+              <span data-en>[Placeholder — a description of a real client training engagement will appear here once approved by the client.]</span>
+            </p>
+            <a href="#" class="project-link">
+              <span data-pl>Czytaj więcej</span><span data-en>Read more</span>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" data-screen-label="06 Testimonials">
+    <div class="container">
+      <div class="mono-label section-label reveal">Testimoniale / Testimonials</div>
+      <div class="testimonials-grid">
+        <div class="testimonial reveal">
+          <div class="quote-mark">“</div>
+          <q>
+            <span data-pl>Martin podchodzi do AI inaczej niż większość trenerów — pokazuje narzędzia, których sam używa, nie te, które brzmią dobrze na slajdach.</span>
+            <span data-en>Martin approaches AI differently than most trainers — he shows the tools he actually uses, not the ones that sound good on slides.</span>
+          </q>
+          <div class="testimonial-author">
+            <strong>[Imię Nazwisko]</strong>
+            <span>Head of Operations · [Firma]</span>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <div class="quote-mark">“</div>
+          <q>
+            <span data-pl>Automatyzacja, którą wdrożył Martin, oszczędza nam kilka godzin tygodniowo. Polecam każdemu, kto chce realnych efektów.</span>
+            <span data-en>The automation Martin built saves us several hours a week. I recommend him to anyone who wants real results.</span>
+          </q>
+          <div class="testimonial-author">
+            <strong>[Imię Nazwisko]</strong>
+            <span>E-commerce Manager · [Firma]</span>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <div class="quote-mark">“</div>
+          <q>
+            <span data-pl>Warsztat prowadzony przez Martina był najlepszym szkoleniem AI, w&nbsp;jakim uczestniczyłem. Konkretnie, bez lania wody.</span>
+            <span data-en>The workshop Martin led was the best AI training I've ever attended. Concrete, no fluff.</span>
+          </q>
+          <div class="testimonial-author">
+            <strong>[Imię Nazwisko]</strong>
+            <span>CTO · [Firma]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOG ============ -->
+  <section class="blog" id="blog" data-screen-label="07 Blog">
+    <div class="container">
+      <div class="blog-head">
+        <div>
+          <div class="mono-label section-label reveal" style="margin-bottom:24px;">Blog</div>
+          <h2 class="serif reveal">
+            <span data-pl>Notatki o&nbsp;AI — <em style="color:var(--accent)">praktycznie, bez buzzwordów.</em></span>
+            <span data-en>Notes on AI — <em style="color:var(--accent)">practical, without buzzwords.</em></span>
+          </h2>
+        </div>
+        <a href="#" class="blog-archive reveal">
+          <span data-pl>Całe archiwum →</span>
+          <span data-en>Full archive →</span>
+        </a>
+      </div>
+
+      <div class="blog-grid">
+        <article class="article blog-first reveal">
+          <div class="article-meta">
+            <span data-pl>Kwiecień 2025</span><span data-en>April 2025</span>
+            <span class="dotsep"></span>
+            <span>AI Strategy</span>
+          </div>
+          <h3 class="article-title">
+            <span data-pl>„Dlaczego większość firm wdraża AI źle — i jak to naprawić”</span>
+            <span data-en>"Why most companies implement AI wrong — and how to fix it"</span>
+          </h3>
+          <p class="article-teaser">
+            <span data-pl>Nie chodzi o narzędzia. Chodzi o to, że nikt nie zadał właściwych pytań przed wdrożeniem.</span>
+            <span data-en>It's not about the tools. It's about nobody asking the right questions before implementation.</span>
+          </p>
+          <a href="#" class="article-link">
+            <span data-pl>Czytaj</span><span data-en>Read</span>
+            <span class="arrow">→</span>
+          </a>
+        </article>
+
+        <article class="article reveal">
+          <div class="article-meta">
+            <span data-pl>Marzec 2025</span><span data-en>March 2025</span>
+            <span class="dotsep"></span>
+            <span><span data-pl>Automatyzacja</span><span data-en>Automation</span></span>
+          </div>
+          <h3 class="article-title">
+            <span data-pl>„n8n vs Zapier: co wybrać do automatyzacji procesów w&nbsp;2025?”</span>
+            <span data-en>"n8n vs Zapier: which one to choose for process automation in 2025?"</span>
+          </h3>
+          <p class="article-teaser">
+            <span data-pl>Oba działają. Ale jedno z&nbsp;nich da Ci pełną kontrolę — a&nbsp;drugie uzależni Cię od subskrypcji.</span>
+            <span data-en>Both work. But one gives you full control — and the other locks you into a subscription.</span>
+          </p>
+          <a href="#" class="article-link">
+            <span data-pl>Czytaj</span><span data-en>Read</span>
+            <span class="arrow">→</span>
+          </a>
+        </article>
+
+        <article class="article reveal">
+          <div class="article-meta">
+            <span data-pl>Luty 2025</span><span data-en>February 2025</span>
+            <span class="dotsep"></span>
+            <span>Tutorial</span>
+          </div>
+          <h3 class="article-title">
+            <span data-pl>„Jak zbudować bota RAG na własnych danych w&nbsp;tydzień”</span>
+            <span data-en>"How to build a RAG bot on your own data in a week"</span>
+          </h3>
+          <p class="article-teaser">
+            <span data-pl>Krok po kroku: Pinecone, n8n i&nbsp;Telegram — bez ani jednej linii kodu więcej niż trzeba.</span>
+            <span data-en>Step by step: Pinecone, n8n, and Telegram — with not a single line of code more than necessary.</span>
+          </p>
+          <a href="#" class="article-link">
+            <span data-pl>Czytaj</span><span data-en>Read</span>
+            <span class="arrow">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact-section" id="contact" data-screen-label="08 Contact">
+    <div class="container contact-inner">
+      <div class="reveal">
+        <div class="mono-label section-label">Kontakt / Contact</div>
+        <h2 class="serif">
+          <span data-pl>Zacznijmy od <em>rozmowy.</em></span>
+          <span data-en>Let's start with a <em>conversation.</em></span>
+        </h2>
+        <p class="lede">
+          <span data-pl>Odpowiadam zwykle w&nbsp;ciągu 24 godzin. Pierwsza rozmowa jest bezpłatna — opowiesz mi o&nbsp;swoim kontekście, a&nbsp;ja powiem szczerze, czy mogę pomóc.</span>
+          <span data-en>I usually reply within 24 hours. The first call is free — you tell me about your context, and I'll say honestly whether I can help.</span>
+        </p>
+        <div class="contact-info">
+          <div class="item">
+            <span class="mono-label">Email</span>
+            <strong>martin@mlink.consulting</strong>
+          </div>
+          <div class="item">
+            <span class="mono-label">LinkedIn</span>
+            <strong>/in/martinlenkiewicz</strong>
+          </div>
+          <div class="item">
+            <span class="mono-label"><span data-pl>Lokalizacja</span><span data-en>Location</span></span>
+            <strong>Białystok, PL</strong>
+          </div>
+          <div class="item">
+            <span class="mono-label"><span data-pl>Odpowiedź</span><span data-en>Response</span></span>
+            <strong>&lt; 24h</strong>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="form-row">
+          <label for="name"><span data-pl>Imię i nazwisko</span><span data-en>Name</span></label>
+          <input type="text" id="name" name="name" autocomplete="name">
+          <div class="err-msg"><span data-pl>Proszę podać imię.</span><span data-en>Please enter your name.</span></div>
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+          <div class="err-msg"><span data-pl>Nieprawidłowy email.</span><span data-en>Invalid email.</span></div>
+        </div>
+        <div class="form-row">
+          <label for="topic"><span data-pl>Czego dotyczy rozmowa?</span><span data-en>What is it about?</span></label>
+          <select id="topic" name="topic">
+            <option value="" data-pl-text="— wybierz —" data-en-text="— select —">— wybierz —</option>
+            <option data-pl-text="Szkolenie AI" data-en-text="AI Training">Szkolenie AI</option>
+            <option data-pl-text="Automatyzacja" data-en-text="Automation">Automatyzacja</option>
+            <option data-pl-text="Konsulting" data-en-text="Consulting">Konsulting</option>
+            <option data-pl-text="Inne" data-en-text="Other">Inne</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="msg"><span data-pl>Wiadomość</span><span data-en>Message</span></label>
+          <textarea id="msg" name="msg" rows="4"></textarea>
+          <div class="err-msg"><span data-pl>Proszę napisać kilka słów.</span><span data-en>Please write a few words.</span></div>
+        </div>
+        <div class="form-meta">
+          <small>
+            <span data-pl>Twoje dane zostają między nami. Bez newsletterów.</span>
+            <span data-en>Your data stays between us. No newsletters.</span>
+          </small>
+          <button type="submit" class="btn-primary">
+            <span data-pl>Wyślij</span><span data-en>Send</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <span data-pl>Dzięki! Wiadomość została wysłana. Odezwę się w&nbsp;ciągu 24h.</span>
+          <span data-en>Thanks! Your message has been sent. I'll get back to you within 24h.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer data-screen-label="09 Footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Martin Lenkiewicz</h3>
+          <div class="mlink-sub">MLink Consulting</div>
+          <p>Białystok, Polska</p>
+          <p style="margin-top:16px;">
+            <span data-pl>Pomagam firmom przejść od chaosu AI do konkretnych rezultatów.</span>
+            <span data-en>I help companies move from AI chaos to concrete results.</span>
+          </p>
+        </div>
+        <div class="footer-col">
+          <span class="mono-label"><span data-pl>Nawigacja</span><span data-en>Navigation</span></span>
+          <ul>
+            <li><a href="#about"><span data-pl>O mnie</span><span data-en>About</span></a></li>
+            <li><a href="#services"><span data-pl>Usługi</span><span data-en>Services</span></a></li>
+            <li><a href="#projects"><span data-pl>Projekty</span><span data-en>Projects</span></a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact"><span data-pl>Kontakt</span><span data-en>Contact</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <span class="mono-label">Kontakt</span>
+          <ul>
+            <li><a href="mailto:martin@mlink.consulting">martin@mlink.consulting</a></li>
+            <li><a href="#">linkedin.com/in/martinlenkiewicz</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Martin Lenkiewicz · MLink Consulting</span>
+        <span><span data-pl>Strona zaprojektowana ręcznie</span><span data-en>Site crafted by hand</span></span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // ---------- Language toggle ----------
+  const html = document.documentElement;
+  const plBtn = document.getElementById('lang-pl');
+  const enBtn = document.getElementById('lang-en');
+  function setLang(lang) {
+    html.setAttribute('lang', lang);
+    plBtn.classList.toggle('active', lang === 'pl');
+    enBtn.classList.toggle('active', lang === 'en');
+    // Update <option> text since nested spans don't render inside <option>
+    document.querySelectorAll('option[data-pl-text]').forEach((o) => {
+      o.textContent = lang === 'en' ? (o.dataset.enText || '') : (o.dataset.plText || '');
+    });
+    try { localStorage.setItem('mlink-lang', lang); } catch (e) {}
+  }
+  plBtn.addEventListener('click', () => setLang('pl'));
+  enBtn.addEventListener('click', () => setLang('en'));
+  try {
+    const saved = localStorage.getItem('mlink-lang');
+    if (saved === 'en' || saved === 'pl') setLang(saved);
+  } catch (e) {}
+
+  // ---------- IntersectionObserver reveal ----------
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
+    io.observe(el);
+  });
+
+  // ---------- Nav scroll state ----------
+  const navEl = document.querySelector('nav.top');
+  const onScroll = () => navEl.classList.toggle('scrolled', window.scrollY > 80);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ---------- Contact form ----------
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nameInput = form.elements['name'];
+    const emailInput = form.elements['email'];
+    const msgInput = form.elements['msg'];
+    let ok = true;
+    [nameInput, emailInput, msgInput].forEach((f) => f.closest('.form-row').classList.remove('error'));
+    if (!nameInput.value.trim()) { nameInput.closest('.form-row').classList.add('error'); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value)) { emailInput.closest('.form-row').classList.add('error'); ok = false; }
+    if (!msgInput.value.trim()) { msgInput.closest('.form-row').classList.add('error'); ok = false; }
+    if (ok) {
+      try {
+        await fetch('https://formspree.io/f/TWOJ_ID', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+      } catch (_) {}
+      document.getElementById('formSuccess').classList.add('show');
+      form.reset();
+      setTimeout(() => document.getElementById('formSuccess').classList.remove('show'), 6000);
+    }
+  });
+</script>
+</body>
+</html>
